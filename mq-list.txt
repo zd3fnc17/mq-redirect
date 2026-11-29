@@ -1,0 +1,17 @@
+# mq-redirect destination list: guest TCP to these goes through the node's SOCKS5 proxy.
+# Every node running mq-redirect fetches this file every 15 minutes (raw.githubusercontent.com, ~5 min cache).
+#
+# Lines:  [section]   asn <number>   cidr <a.b.c.d> or <a.b.c.d/len> (len 16-32)   host <name>   # comment
+# [global]  = every node. Any other section = only nodes that opted in: mq-redirect --groups "<section>".
+# Entries outside a section are ignored. One bad line refuses the whole file (nodes keep their last good copy),
+# so run ./check.sh before pushing.
+#
+# asn : the broker's own ASN only (an ASN announcing > 100 prefixes is refused). Never a hosting/cloud ASN.
+# cidr: servers on shared hosting (Equinix, AWS, OVH...): their IPs or small blocks.
+# host: resolved by the node every 15 min. Not for websites on a CDN (Cloudflare etc.): the whole CDN would go
+#       through the proxy. Use the MT5 access-point IPs instead.
+# MetaQuotes (AS153773, AS205186) is built into the script and stays on even if removed here.
+
+[global]
+asn 153773   # MetaQuotes Ltd
+asn 205186   # MetaQuotes
